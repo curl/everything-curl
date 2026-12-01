@@ -98,12 +98,16 @@ to the mail server at `mail.example.com`, use:
 
 ## No MX lookup
 
-When you send email with an ordinary mail client, it first checks for an MX
-record for the particular domain you want to send email to. If you send an
-email to `joe@example.com`, the client gets the MX records for `example.com`
-to learn which mail server(s) to use when sending email to example.com users.
+When an email is delivered, the sending mail server first checks for an MX
+record for the domain the email is addressed to. If you send an email to
+`joe@example.com`, the server gets the MX records for `example.com` to learn
+which mail server(s) accept email for example.com users. An ordinary mail
+client usually skips this step: it hands the message to the outgoing SMTP
+server configured in its settings, and that server does the MX lookup.
 
-curl does no MX lookups by itself. If you want to figure out which server to
-send an email to for a particular domain, we recommend you figure that out
-first and then call curl to use those servers. Useful command line tools to
-get MX records include 'dig' and 'nslookup'.
+curl does no MX lookups by itself. If you want to deliver an email directly to
+the server for a particular domain, we recommend you figure that out first and
+then call curl to use those servers. Useful command line tools to get MX
+records include 'dig' and 'nslookup'. To send through your email provider
+instead, use its outgoing SMTP server name in the URL, the same one your mail
+client uses.

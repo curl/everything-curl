@@ -92,6 +92,22 @@ Save the outputs from a command line with two globs in a subdirectory:
 
     curl "http://{site,host}.host[1-5].example.com" -o "subdir/#1_#2"
 
+Since curl 8.21.0, you can name a glob by placing a case-sensitive
+alphanumeric name in angle brackets immediately after its opening brace or
+bracket. Refer to that name in the output filename with `#<name>`:
+
+    curl "https://example.com/{<site>one,two}.html" -o "page-#<site>.html"
+
+This saves the responses as `page-one.html` and `page-two.html`. Names also
+work with ranges, such as `[<number>1-3]`. Referencing a name that is not set
+causes an error.
+
+Named globs also work in upload filenames, so each response can be saved
+separately even when all uploads go to the same URL:
+
+    curl -T 'file{<num>1,2,3}' https://upload.example/ingest \
+         -o 'response-#<num>'
+
 ## Using `[]{}` in URLs
 
 When the globbing concept was introduced in curl in the 1990s, we all used the
